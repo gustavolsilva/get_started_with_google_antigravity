@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="focus">
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">Pause & Focus</span>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Left Column: Primary Focus & Actions (Timer & Tasks) -->
+      <div class="dashboard-col col-primary">
+        <main class="timer-card">
+      <!-- Mode Tabs -->
+      <nav class="mode-tabs" role="tablist" aria-label="Timer modes">
+        <button 
+          id="tab-focus" 
+          class="tab-btn active" 
+          role="tab" 
+          aria-selected="true" 
+          aria-controls="timer-view" 
+          data-mode="focus">
+          Focus
+        </button>
+        <button 
+          id="tab-shortBreak" 
+          class="tab-btn" 
+          role="tab" 
+          aria-selected="false" 
+          aria-controls="timer-view" 
+          data-mode="shortBreak">
+          Short Break
+        </button>
+        <button 
+          id="tab-longBreak" 
+          class="tab-btn" 
+          role="tab" 
+          aria-selected="false" 
+          aria-controls="timer-view" 
+          data-mode="longBreak">
+          Long Break
+        </button>
+      </nav>
+
+      <!-- Timer Clock Interface -->
+      <div id="timer-view" class="timer-display-container">
+        <!-- Circular Progress Ring -->
+        <svg class="progress-ring" viewBox="0 0 280 280">
+          <circle 
+            class="progress-ring-bg" 
+            cx="140" 
+            cy="140" 
+            r="120" />
+          <circle 
+            id="progress-ring-circle" 
+            class="progress-ring-indicator" 
+            cx="140" 
+            cy="140" 
+            r="120" />
+        </svg>
+
+        <!-- Digital Timer & Status -->
+        <div class="time-content">
+          <span id="time-display" class="time-text">25:00</span>
+          <span id="session-status" class="session-label">Stay focused</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-container">
+        <button id="toggle-btn" class="control-btn primary-btn" aria-label="Start timer">
+          <svg id="play-icon" class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="pause-icon" class="btn-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+          <span id="toggle-label">Start</span>
+        </button>
+
+        <button id="reset-btn" class="control-btn secondary-btn" aria-label="Reset timer">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Task Tracker Card -->
+    <section class="tasks-card" aria-label="Task Tracker">
+      <div class="tasks-header">
+        <div class="tasks-title-wrapper">
+          <h2 class="tasks-title">Focus Tasks</h2>
+          <span id="tasks-counter" class="tasks-badge">0 / 0 done</span>
+        </div>
+        <button id="clear-completed-btn" class="clear-btn hidden" type="button" aria-label="Clear completed tasks">
+          Clear completed
+        </button>
+      </div>
+
+      <!-- Add Task Form -->
+      <form id="task-form" class="task-form">
+        <input 
+          type="text" 
+          id="task-input" 
+          class="task-input" 
+          placeholder="What are you working on?" 
+          autocomplete="off"
+          maxlength="120"
+          aria-label="New task description"
+          required
+        />
+        <button type="submit" id="add-task-btn" class="add-task-btn" aria-label="Add task">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span class="sr-only">Add</span>
+        </button>
+      </form>
+
+      <!-- Task List -->
+      <ul id="task-list" class="task-list" aria-live="polite">
+        <!-- Rendered via app.js -->
+      </ul>
+
+      <!-- Empty State -->
+      <div id="tasks-empty-state" class="tasks-empty">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <p>No tasks yet. Add a task to focus on!</p>
+      </div>
+    </section>
+      </div>
+
+      <!-- Right Column: Analytics & Insights -->
+      <div class="dashboard-col col-secondary">
+        <section class="analytics-card" aria-label="Focus Analytics">
+          <div class="analytics-header">
+            <div class="analytics-title-wrapper">
+              <h2 class="analytics-title">Focus Insights</h2>
+              <span class="analytics-badge">Today</span>
+            </div>
+            <button id="toggle-demo-stats-btn" class="demo-data-btn" type="button" aria-label="Toggle demo data">
+              Load Demo Stats
+            </button>
+          </div>
+
+          <!-- KPI Summary Cards Grid -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon-wrapper">
+                <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="kpi-info">
+                <span class="kpi-label">Today's Focus</span>
+                <span id="kpi-focus-time" class="kpi-value">0m</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-wrapper">
+                <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div class="kpi-info">
+                <span class="kpi-label">Pomodoros</span>
+                <span id="kpi-pomodoros" class="kpi-value">0</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-wrapper">
+                <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                </svg>
+              </div>
+              <div class="kpi-info">
+                <span class="kpi-label">Day Streak</span>
+                <span id="kpi-streak" class="kpi-value">0 days</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7-Day Chart Section -->
+          <div class="chart-section">
+            <div class="chart-header">
+              <span class="chart-title">Past 7 Days</span>
+              <span id="weekly-total-label" class="chart-subtitle">0m total</span>
+            </div>
+
+            <div class="chart-container" id="bar-chart-container" role="region" aria-label="7-day focus minutes bar chart">
+              <!-- Rendered dynamically via app.js with pastel SVG/CSS bars -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <span class="hint-text">Press <kbd>Space</kbd> to toggle, <kbd>R</kbd> to reset</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
